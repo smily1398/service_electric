@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Service Electric JB - Soluciones Eléctricas en Panamá</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "background": "#121414",
+          "surface-container-highest": "#333535",
+          "on-primary-container": "#6c5700",
+          "on-error-container": "#ffdad6",
+          "tertiary-fixed": "#dce1fb",
+          "secondary": "#b9c7e4",
+          "outline": "#9a9078",
+          "on-background": "#e2e2e2",
+          "surface-container-lowest": "#0c0f0f",
+          "outline-variant": "#4d4632",
+          "on-secondary-container": "#abb9d6",
+          "surface-container": "#1e2020",
+          "secondary-container": "#3c4962",
+          "surface-bright": "#37393a",
+          "inverse-primary": "#735c00",
+          "on-surface-variant": "#d1c6ab",
+          "primary-fixed-dim": "#eec200",
+          "surface-container-high": "#282a2b",
+          "primary": "#ffecb9",
+          "primary-fixed": "#ffe083",
+          "on-surface": "#e2e2e2",
+          "error": "#ffb4ab",
+          "error-container": "#93000a",
+          "surface": "#121414",
+          "on-primary": "#3c2f00",
+          "on-secondary": "#233148",
+          "primary-container": "#facc15",
+          "surface-variant": "#333535",
+          "surface-dim": "#121414",
+          "surface-tint": "#eec200"
+        },
+        borderRadius: {
+          DEFAULT: "0.25rem",
+          lg: "0.5rem",
+          xl: "0.75rem",
+          full: "9999px"
+        },
+        spacing: {
+          "container-max": "1280px",
+          "stack-md": "16px",
+          "gutter": "24px",
+          "margin-mobile": "16px",
+          "base": "8px",
+          "margin-desktop": "40px",
+          "stack-sm": "8px",
+          "stack-lg": "32px"
+        },
+        fontFamily: {
+          "headline": ["Anton", "sans-serif"],
+          "body": ["Inter", "sans-serif"],
+        },
+        fontSize: {
+          "headline-xl": ["48px", { lineHeight: "56px", letterSpacing: "0.02em", fontWeight: "400" }],
+          "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "0.01em", fontWeight: "400" }],
+          "headline-lg-mobile": ["28px", { lineHeight: "36px", fontWeight: "400" }],
+          "headline-md": ["24px", { lineHeight: "32px", fontWeight: "400" }],
+          "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+          "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+          "label-md": ["14px", { lineHeight: "20px", letterSpacing: "0.05em", fontWeight: "600" }],
+          "label-sm": ["12px", { lineHeight: "16px", fontWeight: "500" }]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  /* Anton for all headlines */
+  h1, h2, h3, .font-headline { font-family: 'Anton', sans-serif; }
+
+  /* Fade-in animation on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* Yellow glow on primary-container buttons */
+  .btn-primary {
+    background-color: #facc15;
+    color: #020617;
+    box-shadow: 0 0 20px rgba(250,204,21,0.25);
+    transition: brightness 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 0 32px rgba(250,204,21,0.45);
+  }
+
+  /* Nav scroll shrink */
+  nav.scrolled {
+    background-color: rgba(18,20,20,0.97) !important;
+  }
+
+  /* Mobile menu */
+  #mobile-menu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+  #mobile-menu.open {
+    max-height: 400px;
+  }
+
+  /* Card hover glow */
+  .service-card:hover {
+    border-color: rgba(250,204,21,0.4) !important;
+    box-shadow: 0 0 30px rgba(250,204,21,0.1);
+  }
+
+  /* Pulse badge */
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .animate-pulse { animation: pulse 1.8s cubic-bezier(0.4,0,0.6,1) infinite; }
+
+  /* Floating WA button pop */
+  .wa-float {
+    box-shadow: 0 4px 20px rgba(250,204,21,0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .wa-float:hover {
+    transform: scale(1.12);
+    box-shadow: 0 6px 30px rgba(250,204,21,0.6);
+  }
+
+  /* Grid dot texture overlay */
+  .dot-grid {
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMSIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA1KSIvPjwvc3ZnPg==");
+    opacity: 0.6;
+  }
+</style>
+</head>
+<body class="bg-background text-on-background antialiased">
+
+<!-- ── NAV ── -->
+<nav id="navbar" class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-white/10 shadow-sm transition-all duration-300">
+  <div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+    <!-- Logo -->
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+        <span class="material-symbols-outlined text-[#020617] text-xl" style="font-variation-settings:'FILL' 1;">bolt</span>
+      </div>
+      <span class="text-headline-md font-headline text-primary hidden md:block">Service Electric JB</span>
+    </div>
+    <!-- Desktop links -->
+    <div class="hidden md:flex gap-gutter items-center">
+      <a class="text-label-md text-primary border-b-2 border-primary pb-1 font-inter" href="#inicio">Inicio</a>
+      <a class="text-label-md text-on-background/80 hover:text-primary transition-colors px-2 py-1 rounded-lg font-inter" href="#nosotros">Nosotros</a>
+      <a class="text-label-md text-on-background/80 hover:text-primary transition-colors px-2 py-1 rounded-lg font-inter" href="#servicios">Servicios</a>
+      <a class="text-label-md text-on-background/80 hover:text-primary transition-colors px-2 py-1 rounded-lg font-inter" href="#contacto">Contacto</a>
+    </div>
+    <!-- CTA + Hamburger -->
+    <div class="flex items-center gap-3">
+      <a class="btn-primary font-inter text-label-md font-semibold px-4 py-2 rounded-lg flex items-center gap-2" href="https://wa.me/50761976765" target="_blank">
+        <span class="material-symbols-outlined text-base" style="font-variation-settings:'FILL' 1;">chat</span>
+        <span class="hidden md:inline">WhatsApp</span>
+      </a>
+      <button id="menu-toggle" class="md:hidden text-on-surface-variant p-1" aria-label="Menú">
+        <span class="material-symbols-outlined text-2xl">menu</span>
+      </button>
+    </div>
+  </div>
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="md:hidden border-t border-white/10 bg-background/95 backdrop-blur-md">
+    <div class="flex flex-col px-margin-mobile py-4 gap-3">
+      <a class="text-label-md text-primary font-inter py-2" href="#inicio">Inicio</a>
+      <a class="text-label-md text-on-background/80 hover:text-primary transition-colors font-inter py-2" href="#nosotros">Nosotros</a>
+      <a class="text-label-md text-on-background/80 hover:text-primary transition-colors font-inter py-2" href="#servicios">Servicios</a>
+      <a class="text-label-md text-on-background/80 hover:text-primary transition-colors font-inter py-2" href="#contacto">Contacto</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<main class="pt-20">
+<section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-surface-container-lowest" id="inicio">
+  <div class="absolute inset-0 dot-grid"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-transparent to-background/90"></div>
+  <div class="relative z-10 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center flex flex-col items-center gap-stack-lg">
+    <!-- Badge -->
+    <div class="reveal inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0A192F] border border-white/10 text-primary-container text-label-sm font-inter mb-4">
+      <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+      Servicio Técnico Especializado 24/7
+    </div>
+    <!-- Headline -->
+    <h1 class="reveal reveal-delay-1 font-headline text-headline-lg-mobile md:text-headline-xl text-on-background max-w-4xl mx-auto leading-tight">
+      Soluciones Eléctricas <br class="hidden md:block"/>
+      <span class="text-primary-container">Profesionales en Panamá</span>
+    </h1>
+    <p class="reveal reveal-delay-2 text-body-md md:text-body-lg font-inter text-on-surface-variant max-w-2xl mx-auto">
+      Instalaciones eléctricas, CCTV y aire acondicionado con atención rápida y profesional. Garantizamos seguridad y eficiencia para residencias y comercios.
+    </p>
+    <!-- CTAs -->
+    <div class="reveal reveal-delay-3 flex flex-col sm:flex-row gap-stack-md mt-4">
+      <a class="btn-primary font-inter text-label-md font-bold px-8 py-4 rounded-lg flex items-center justify-center gap-2" href="https://wa.me/50761976765" target="_blank">
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">bolt</span>
+        Cotizar por WhatsApp
+      </a>
+      <a class="bg-[#0A192F] border border-white/15 text-on-background font-inter text-label-md px-8 py-4 rounded-lg hover:bg-surface-container transition-colors" href="#servicios">
+        Nuestros Servicios
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section class="py-16 md:py-24 bg-background" id="nosotros">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center">
+      <!-- Text -->
+      <div class="flex flex-col gap-stack-md">
+        <h2 class="reveal font-headline text-headline-lg-mobile md:text-headline-lg text-on-background">
+          Expertos en <span class="text-primary">Ingeniería Eléctrica</span> y Seguridad
+        </h2>
+        <div class="w-16 h-1 bg-primary-container rounded-full"></div>
+        <p class="reveal reveal-delay-1 font-inter text-body-md text-on-surface-variant mt-4">
+          En Service Electric JB, nos dedicamos a proveer soluciones técnicas de primer nivel en Panamá. Nuestro equipo de profesionales certificados asegura que cada proyecto, desde una instalación residencial hasta un complejo sistema comercial, se ejecute con precisión, seguridad y cumplimiento normativo.
+        </p>
+        <p class="reveal reveal-delay-2 font-inter text-body-md text-on-surface-variant">
+          La confiabilidad no es una opción, es nuestro estándar. Implementamos tecnología de punta en sistemas eléctricos, vigilancia CCTV y climatización para proteger su inversión y optimizar su entorno.
+        </p>
+        <!-- Feature chips -->
+        <div class="reveal reveal-delay-3 grid grid-cols-2 gap-stack-md mt-6">
+          <div class="bg-[#0A192F] p-4 rounded-lg border border-white/5 shadow-sm">
+            <span class="material-symbols-outlined text-primary-container text-3xl mb-2">verified</span>
+            <h3 class="font-inter text-label-md text-on-background">Personal Certificado</h3>
+          </div>
+          <div class="bg-[#0A192F] p-4 rounded-lg border border-white/5 shadow-sm">
+            <span class="material-symbols-outlined text-primary-container text-3xl mb-2">speed</span>
+            <h3 class="font-inter text-label-md text-on-background">Atención Rápida</h3>
+          </div>
+          <div class="bg-[#0A192F] p-4 rounded-lg border border-white/5 shadow-sm">
+            <span class="material-symbols-outlined text-primary-container text-3xl mb-2">shield</span>
+            <h3 class="font-inter text-label-md text-on-background">Garantía en Trabajo</h3>
+          </div>
+          <div class="bg-[#0A192F] p-4 rounded-lg border border-white/5 shadow-sm">
+            <span class="material-symbols-outlined text-primary-container text-3xl mb-2">support_agent</span>
+            <h3 class="font-inter text-label-md text-on-background">Soporte 24/7</h3>
+          </div>
+        </div>
+      </div>
+      <!-- Image -->
+      <div class="reveal reveal-delay-2 relative h-96 rounded-xl overflow-hidden border border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.4)]">
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCbf1ADgjcQfkirCE-SF0ZmQbL2yQ2ymZGHq33qxo7imGhOWQAVwN6qaSr8B9vYemWVFWjBXX7M1W-psRCyreuvtPnR7zaktQtZD9OSz_8-5YF_mfbJpsStLSC8bQ4OuDHBrs8mQ79J0nhg0rHljovElDK0s1uLyM5dYSF2xRX5QsBwYyas1Jy1b3EKKSMReiLyzmvhJzbxWl2zNqMTY7IGEX3_4j-jukXyGzsds2oB7m7b4qQGHUsGiJYnIttWZ43JvZ8lhkbHaIY');"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#020617] via-transparent to-transparent"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section class="py-16 md:py-24 bg-surface-container-lowest" id="servicios">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="text-center mb-16 reveal">
+      <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-background">Soluciones Integrales</h2>
+      <p class="font-inter text-body-md text-on-surface-variant mt-4 max-w-2xl mx-auto">Sistemas diseñados para el máximo rendimiento y seguridad.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-stack-md">
+      <!-- Card 1 -->
+      <div class="reveal service-card group bg-[#0A192F] rounded-xl p-stack-lg border border-white/5 transition-all duration-300 relative overflow-hidden cursor-default">
+        <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+          <span class="material-symbols-outlined text-6xl text-primary-container">electrical_services</span>
+        </div>
+        <span class="material-symbols-outlined text-3xl text-primary-container mb-4 block" style="font-variation-settings:'FILL' 1;">electrical_services</span>
+        <h3 class="font-headline text-headline-md text-on-background mb-2">Instalaciones Eléctricas</h3>
+        <p class="font-inter text-body-md text-on-surface-variant">Diseño e implementación de sistemas eléctricos residenciales y comerciales bajo normativas vigentes.</p>
+      </div>
+      <!-- Card 2 -->
+      <div class="reveal reveal-delay-1 service-card group bg-[#0A192F] rounded-xl p-stack-lg border border-white/5 transition-all duration-300 relative overflow-hidden cursor-default">
+        <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+          <span class="material-symbols-outlined text-6xl text-primary-container">mode_fan</span>
+        </div>
+        <span class="material-symbols-outlined text-3xl text-primary-container mb-4 block" style="font-variation-settings:'FILL' 1;">mode_fan</span>
+        <h3 class="font-headline text-headline-md text-on-background mb-2">Aires Acondicionados</h3>
+        <p class="font-inter text-body-md text-on-surface-variant">Instalación, mantenimiento y reparación de equipos de climatización tipo split y centrales.</p>
+      </div>
+      <!-- Card 3 -->
+      <div class="reveal reveal-delay-2 service-card group bg-[#0A192F] rounded-xl p-stack-lg border border-white/5 transition-all duration-300 relative overflow-hidden cursor-default">
+        <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+          <span class="material-symbols-outlined text-6xl text-primary-container">videocam</span>
+        </div>
+        <span class="material-symbols-outlined text-3xl text-primary-container mb-4 block" style="font-variation-settings:'FILL' 1;">videocam</span>
+        <h3 class="font-headline text-headline-md text-on-background mb-2">Sistemas CCTV</h3>
+        <p class="font-inter text-body-md text-on-surface-variant">Soluciones de videovigilancia de alta definición con monitoreo remoto y almacenamiento seguro.</p>
+      </div>
+      <!-- Card 4 -->
+      <div class="reveal reveal-delay-1 service-card group bg-[#0A192F] rounded-xl p-stack-lg border border-white/5 transition-all duration-300 relative overflow-hidden cursor-default md:col-span-2 lg:col-span-1">
+        <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+          <span class="material-symbols-outlined text-6xl text-primary-container">build</span>
+        </div>
+        <span class="material-symbols-outlined text-3xl text-primary-container mb-4 block" style="font-variation-settings:'FILL' 1;">build</span>
+        <h3 class="font-headline text-headline-md text-on-background mb-2">Mantenimiento Preventivo</h3>
+        <p class="font-inter text-body-md text-on-surface-variant">Programas de revisión periódica para evitar fallos catastróficos y prolongar la vida útil de sus equipos.</p>
+      </div>
+      <!-- Card 5 -->
+      <div class="reveal reveal-delay-2 service-card group bg-[#0A192F] rounded-xl p-stack-lg border border-white/5 transition-all duration-300 relative overflow-hidden cursor-default md:col-span-2">
+        <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+          <span class="material-symbols-outlined text-6xl text-primary-container">construction</span>
+        </div>
+        <span class="material-symbols-outlined text-3xl text-primary-container mb-4 block" style="font-variation-settings:'FILL' 1;">construction</span>
+        <h3 class="font-headline text-headline-md text-on-background mb-2">Reparaciones Eléctricas</h3>
+        <p class="font-inter text-body-md text-on-surface-variant">Diagnóstico y solución rápida de cortocircuitos, fallas de tierra y problemas de distribución de carga.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT CTA ── -->
+<section class="py-16 md:py-24 bg-background" id="contacto">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center">
+    <div class="reveal max-w-2xl mx-auto bg-[#0A192F] rounded-xl p-10 border border-white/10 shadow-[0_8px_40px_rgba(0,0,0,0.4)]">
+      <span class="material-symbols-outlined text-primary-container text-5xl mb-4 block" style="font-variation-settings:'FILL' 1;">handyman</span>
+      <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-background mb-4">¿Listo para su proyecto?</h2>
+      <p class="font-inter text-body-md text-on-surface-variant mb-8">Contáctenos hoy para una cotización rápida y sin compromiso. Respondemos en menos de 1 hora.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a class="btn-primary font-inter text-label-md font-bold px-8 py-4 rounded-lg flex items-center justify-center gap-2" href="https://wa.me/50761976765" target="_blank">
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">chat</span>
+          Cotizar por WhatsApp
+        </a>
+        <a class="bg-transparent border border-white/20 text-on-background font-inter text-label-md px-8 py-4 rounded-lg hover:bg-surface-container transition-colors flex items-center justify-center gap-2" href="mailto:Jb430212@gmail.com">
+          <span class="material-symbols-outlined text-base">mail</span>
+          Enviar Correo
+        </a>
+      </div>
+      <p class="font-inter text-label-sm text-on-surface-variant mt-6">Jb430212@gmail.com &nbsp;·&nbsp; Panamá</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="bg-surface-container-lowest border-t border-white/5 py-stack-lg">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-3 gap-gutter">
+    <div class="flex flex-col gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[#020617] text-sm" style="font-variation-settings:'FILL' 1;">bolt</span>
+        </div>
+        <span class="font-headline text-headline-md text-primary">Service Electric JB</span>
+      </div>
+      <p class="font-inter text-body-md text-on-surface-variant">Panamá</p>
+      <p class="font-inter text-label-sm text-on-surface-variant mt-4">© 2024 Service Electric JB. Todos los derechos reservados.</p>
+    </div>
+    <div class="flex flex-col gap-2">
+      <span class="font-inter text-label-md text-on-background font-bold mb-2 uppercase tracking-widest">Legal</span>
+      <a class="font-inter text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacidad</a>
+      <a class="font-inter text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Términos</a>
+      <a class="font-inter text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Soporte Técnico</a>
+    </div>
+    <div class="flex flex-col gap-2">
+      <span class="font-inter text-label-md text-on-background font-bold mb-2 uppercase tracking-widest">Contacto Rápido</span>
+      <a class="flex items-center gap-2 font-inter text-on-surface-variant hover:text-primary transition-colors" href="mailto:Jb430212@gmail.com">
+        <span class="material-symbols-outlined text-sm">mail</span> Jb430212@gmail.com
+      </a>
+      <a class="flex items-center gap-2 font-inter text-on-surface-variant hover:text-primary transition-colors" href="https://wa.me/50761976765" target="_blank">
+        <span class="material-symbols-outlined text-sm">chat</span> WhatsApp
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- ── FLOATING WA ── -->
+<a class="wa-float fixed bottom-8 right-8 bg-primary-container text-[#020617] p-4 rounded-full z-50 flex items-center justify-center" href="https://wa.me/50761976765" target="_blank" aria-label="Contactar por WhatsApp">
+  <span class="material-symbols-outlined text-3xl" style="font-variation-settings:'FILL' 1;">chat</span>
+</a>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Nav shrink on scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Mobile menu toggle
+  document.getElementById('menu-toggle').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  });
+  // Close mobile menu on link click
+  document.querySelectorAll('#mobile-menu a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('mobile-menu').classList.remove('open'));
+  });
+</script>
+</body>
+</html>
